@@ -12,6 +12,7 @@
             rectangle.DisplayShapeInfo();
             #endregion
 
+            #region Question 02:
 
             IAuthenticationService authService = new BasicAuthenticationService(1234, "alice");
 
@@ -26,11 +27,34 @@
             IAuthenticationService wrongAuth = new BasicAuthenticationService(9999, "bob");
             Console.WriteLine($"Authentication result: {wrongAuth.AuthenticateUser()}");
             Console.WriteLine($"Authorization result for 'Admin': {wrongAuth.AuthorizeUser("Admin")}");
-        }
+
+
+
+
+            #endregion
+            #region Question 03:
+
+            INotificationService emailService = new EmailNotificationService();
+            INotificationService smsService = new SmsNotificationService();
+            INotificationService pushService = new PushNotificationService();
+
+            emailService.SendNotification("alice@example.com", "Welcome to our platform!");
+            smsService.SendNotification("+1234567890", "Your verification code is 1234.");
+            pushService.SendNotification("user123", "You have a new message.");
+        
+
+
+
+
+
+        #endregion
+
+
+
+
     }
-
-
-
+    }
 }
-    
+        
+
 
